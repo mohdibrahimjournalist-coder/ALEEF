@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALEEF | The Future of Islamic Learning</title>
+    <meta name="description" content="World-class futuristic Islamic EdTech platform. From Nursery to X Class, live interactive courses, Hifz, and Tajweed.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            glow: 'rgba(16, 185, 129, 0.5)',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            glow: 'rgba(245, 158, 11, 0.5)',
+                        },
+                        dark: {
+                            900: '#050a08', // Deep dark green-black
+                            800: '#0a1410',
+                            700: '#11221a',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'glow-pulse': 'glowPulse 3s ease-in-out infinite',
+                        'spin-slow': 'spin 15s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glowPulse: {
+                            '0%, 100%': { opacity: 0.8, filter: 'brightness(1)' },
+                            '50%': { opacity: 1, filter: 'brightness(1.5)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="bg-dark-900 text-white font-sans overflow-x-hidden selection:bg-emerald-500 selection:text-white">
+
+    <!-- Background Effects -->
+    <div class="fixed inset-0 z-[-1] pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-emerald-600/20 rounded-full blur-[120px] mix-blend-screen animate-pulse duration-1000"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-gold-600/10 rounded-full blur-[150px] mix-blend-screen"></div>
+        <div class="absolute top-[40%] left-[60%] w-[30%] h-[30%] bg-emerald-400/10 rounded-full blur-[100px] mix-blend-screen"></div>
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="glass-nav border-b border-white/5">
+            <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <i class="ph-fill ph-mosque text-3xl text-emerald-400 drop-shadow-[0_0_10px_rgba(52,211,153,0.8)]"></i>
+                    <span class="text-2xl font-bold tracking-wider text-white">ALEEF</span>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                    <a href="#syllabus" class="hover:text-emerald-400 transition-colors">Syllabus</a>
+                    <a href="#classes" class="hover:text-emerald-400 transition-colors">Live Classes</a>
+                    <a href="#courses" class="hover:text-emerald-400 transition-colors">Courses</a>
+                    <a href="#why-us" class="hover:text-emerald-400 transition-colors">Why Us</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <a href="#" class="hidden md:block text-sm font-medium hover:text-white text-gray-300 transition-colors">Login</a>
+                    <a href="#" class="btn-primary text-sm">Enroll Now</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Social Sidebar -->
+    <div class="fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col gap-4">
+        <div class="glass-card rounded-2xl p-3 flex flex-col gap-6 border border-white/10">
+            <a href="https://facebook.com/aleefmesco?utm_source=chatgpt.com" class="text-gray-400 hover:text-blue-500 hover:drop-shadow-[0_0_10px_rgba(59,130,246,0.8)] transition-all transform hover:scale-110"><i class="ph ph-facebook-logo text-2xl"></i></a>
+            <a href="https://instagram.com/aleefmesco?utm_source=chatgpt.com" class="text-gray-400 hover:text-pink-500 hover:drop-shadow-[0_0_10px_rgba(236,72,153,0.8)] transition-all transform hover:scale-110"><i class="ph ph-instagram-logo text-2xl"></i></a>
+            <a href="https://threads.net/@aleefmesco?utm_source=chatgpt.com" class="text-gray-400 hover:text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.8)] transition-all transform hover:scale-110"><i class="ph ph-threads-logo text-2xl"></i></a>
+            <a href="https://x.com/aleefmesco?utm_source=chatgpt.com" class="text-gray-400 hover:text-white hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.8)] transition-all transform hover:scale-110"><i class="ph ph-x-logo text-2xl"></i></a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 pb-10 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="flex flex-col gap-8 reveal-left">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card border border-emerald-500/30 w-max">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-sm font-medium text-emerald-300 tracking-wide">Pioneering Islamic EdTech</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-extrabold leading-[1.1] tracking-tight">
+                    The Future of <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-emerald-200 to-gold-400 glow-text">Islamic Learning</span> <br>
+                    Starts Here
+                </h1>
+                
+                <p class="text-lg md:text-xl text-gray-400 max-w-xl leading-relaxed">
+                    From Nursery to X Class — Experience modern Islamic education seamlessly blended with cutting-edge technology, live interactive classes, and world-class mentors.
+                </p>
+                
+                <div class="flex flex-wrap items-center gap-4 pt-4">
+                    <a href="#" class="btn-primary group">
+                        Join Now
+                        <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <a href="#courses" class="btn-secondary group">
+                        <i class="ph-bold ph-play-circle text-xl group-hover:scale-110 transition-transform"></i>
+                        Explore Courses
+                    </a>
+                </div>
+
+                <div class="flex items-center gap-6 mt-8 pt-8 border-t border-white/10">
+                    <div class="flex -space-x-4">
+                        <img class="w-10 h-10 rounded-full border-2 border-dark-900 object-cover" src="https://i.pravatar.cc/100?img=1" alt="Student">
+                        <img class="w-10 h-10 rounded-full border-2 border-dark-900 object-cover" src="https://i.pravatar.cc/100?img=2" alt="Student">
+                        <img class="w-10 h-10 rounded-full border-2 border-dark-900 object-cover" src="https://i.pravatar.cc/100?img=3" alt="Student">
+                        <div class="w-10 h-10 rounded-full border-2 border-dark-900 bg-emerald-600 flex items-center justify-center text-xs font-bold">+10k</div>
+                    </div>
+                    <div class="text-sm">
+                        <div class="flex items-center gap-1 text-gold-400">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                        <span class="text-gray-400">Trusted by students globally</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating 3D/Hero Graphic -->
+            <div class="relative h-[600px] w-full hidden lg:block reveal-right perspective-1000">
+                <!-- Main floating element -->
+                <div class="absolute inset-0 flex items-center justify-center animate-float">
+                    <div class="relative w-[400px] h-[400px]">
+                        <!-- Glow behind -->
+                        <div class="absolute inset-0 bg-emerald-500/20 rounded-full blur-[80px]"></div>
+                        
+                        <!-- Futuristic Dashboard Mockup -->
+                        <div class="absolute inset-0 glass-card rounded-2xl border border-white/20 p-4 transform rotate-y-[-15deg] rotate-x-[10deg] shadow-[0_0_50px_rgba(16,185,129,0.3)]">
+                            <div class="flex items-center justify-between mb-4 pb-4 border-b border-white/10">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                </div>
+                                <div class="text-xs text-emerald-400 font-medium px-2 py-1 bg-emerald-400/10 rounded">Live Class</div>
+                            </div>
+                            <!-- Mock video area -->
+                            <div class="w-full h-48 bg-dark-800 rounded-xl mb-4 relative overflow-hidden group">
+                                <img src="https://images.unsplash.com/photo-1577563908411-5077b6dc7624?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-60 mix-blend-luminosity" alt="Class">
+                                <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/50 flex items-center justify-center backdrop-blur-sm">
+                                        <i class="ph-fill ph-microphone text-emerald-400"></i>
+                                    </div>
+                                    <div class="text-sm font-medium">Ustadh Ahmad</div>
+                                </div>
+                            </div>
+                            <!-- Mock stats -->
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-dark-800/50 rounded-lg p-3 border border-white/5">
+                                    <div class="text-xs text-gray-400 mb-1">Subject</div>
+                                    <div class="font-medium">Tajweed Al-Quran</div>
+                                </div>
+                                <div class="bg-dark-800/50 rounded-lg p-3 border border-white/5">
+                                    <div class="text-xs text-gray-400 mb-1">Progress</div>
+                                    <div class="w-full bg-dark-900 rounded-full h-1.5 mt-2">
+                                        <div class="bg-emerald-400 h-1.5 rounded-full w-[75%] relative">
+                                            <div class="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-white rounded-full shadow-[0_0_5px_#fff]"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Decorators -->
+                <div class="absolute top-20 right-10 w-24 h-24 glass-card rounded-xl border border-gold-500/30 flex items-center justify-center animate-float-delayed shadow-[0_0_30px_rgba(245,158,11,0.2)]">
+                    <i class="ph-fill ph-book-open text-4xl text-gold-400"></i>
+                </div>
+                <div class="absolute bottom-20 left-10 w-20 h-20 glass-card rounded-full border border-emerald-500/30 flex items-center justify-center animate-float shadow-[0_0_30px_rgba(16,185,129,0.2)]">
+                    <i class="ph-fill ph-moon-stars text-3xl text-emerald-400"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Stats -->
+    <section class="relative z-20 -mt-10 px-6 max-w-7xl mx-auto">
+        <div class="glass-card rounded-2xl border border-white/10 p-8 shadow-2xl reveal-up">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-white/10">
+                <div class="text-center px-4">
+                    <div class="text-3xl md:text-4xl font-bold text-white mb-2 stat-number" data-target="10000">0</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-widest">+ Students</div>
+                </div>
+                <div class="text-center px-4">
+                    <div class="text-3xl md:text-4xl font-bold text-emerald-400 mb-2 stat-number" data-target="150">0</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-widest">Expert Teachers</div>
+                </div>
+                <div class="text-center px-4">
+                    <div class="text-3xl md:text-4xl font-bold text-gold-400 mb-2 stat-number" data-target="500">0</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-widest">+ Live Classes</div>
+                </div>
+                <div class="text-center px-4">
+                    <div class="text-3xl md:text-4xl font-bold text-white mb-2 stat-number" data-target="100">0</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-widest">% Certified</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Services/Syllabus -->
+    <section id="syllabus" class="py-32 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Comprehensive <span class="text-emerald-400">Islamic</span> Syllabus</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">A structured, modern approach to Islamic education tailored for every age group, from early childhood to advanced learning.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="glass-card p-8 rounded-2xl border border-white/10 hover:border-emerald-500/50 transition-all duration-500 group reveal-up" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 border border-emerald-500/20">
+                        <i class="ph-duotone ph-baby text-3xl text-emerald-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 group-hover:text-emerald-400 transition-colors">Nursery & Primary</h3>
+                    <p class="text-gray-400 mb-6 line-clamp-3">Foundational Islamic knowledge, basic Arabic letters, short surahs, and beautiful prophetic stories tailored for young minds.</p>
+                    <a href="#" class="inline-flex items-center gap-2 text-sm font-medium text-emerald-400 hover:text-emerald-300">
+                        Explore Curriculum <i class="ph-bold ph-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card p-8 rounded-2xl border border-emerald-500/30 relative overflow-hidden group reveal-up" style="transition-delay: 200ms;">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph-fill ph-student text-9xl text-emerald-500"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 rounded-xl bg-emerald-500 flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(16,185,129,0.4)] group-hover:scale-110 transition-transform duration-500">
+                            <i class="ph-duotone ph-books text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">Middle & High School</h3>
+                        <p class="text-gray-300 mb-6">In-depth Aqeedah, Fiqh, Seerah, and advanced Arabic. Preparing students to face the modern world with strong Islamic principles.</p>
+                        <a href="#" class="inline-flex items-center gap-2 text-sm font-medium text-emerald-400 hover:text-emerald-300">
+                            Explore Curriculum <i class="ph-bold ph-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card p-8 rounded-2xl border border-white/10 hover:border-gold-500/50 transition-all duration-500 group reveal-up" style="transition-delay: 300ms;">
+                    <div class="w-14 h-14 rounded-xl bg-gold-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 border border-gold-500/20">
+                        <i class="ph-duotone ph-microphone-stage text-3xl text-gold-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 group-hover:text-gold-400 transition-colors">Hifz & Tajweed</h3>
+                    <p class="text-gray-400 mb-6">Specialized courses for Quran memorization and perfect recitation with certified Qaris from around the globe.</p>
+                    <a href="#" class="inline-flex items-center gap-2 text-sm font-medium text-gold-400 hover:text-gold-300">
+                        Explore Courses <i class="ph-bold ph-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Interactive Classes Feature -->
+    <section id="classes" class="py-20 px-6 relative overflow-hidden">
+        <div class="absolute left-[-20%] top-[20%] w-[50%] h-[50%] bg-emerald-600/10 rounded-full blur-[120px] mix-blend-screen"></div>
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 relative reveal-left">
+                    <div class="glass-card rounded-2xl border border-white/10 p-2 transform rotate-[-2deg] hover:rotate-0 transition-transform duration-700">
+                        <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?q=80&w=2070&auto=format&fit=crop" alt="Online Learning" class="rounded-xl w-full object-cover aspect-video mix-blend-luminosity opacity-80 hover:opacity-100 hover:mix-blend-normal transition-all duration-700">
+                        <!-- Play button overlay -->
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-20 h-20 bg-emerald-500/80 rounded-full flex items-center justify-center cursor-pointer backdrop-blur-md shadow-[0_0_30px_rgba(16,185,129,0.5)] hover:scale-110 transition-transform">
+                                <i class="ph-fill ph-play text-3xl text-white ml-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -right-6 glass-card p-4 rounded-xl border border-emerald-500/30 animate-float shadow-xl">
+                        <div class="flex items-center gap-3">
+                            <div class="relative">
+                                <i class="ph-fill ph-video-camera text-2xl text-emerald-400"></i>
+                                <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full animate-ping"></span>
+                            </div>
+                            <div>
+                                <div class="text-sm font-bold">100% Live</div>
+                                <div class="text-xs text-gray-400">Interactive Sessions</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-1 lg:order-2 reveal-right">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Experience <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-200">Next-Gen</span> Classrooms</h2>
+                    <p class="text-gray-400 text-lg mb-8">Our proprietary learning dashboard provides an immersive experience. Interact with teachers in real-time, access digital whiteboards, and track your progress seamlessly.</p>
+                    
+                    <ul class="space-y-6">
+                        <li class="flex gap-4 items-start">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center flex-shrink-0 mt-1 border border-emerald-500/20">
+                                <i class="ph-bold ph-chalkboard-teacher text-emerald-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">HD Live Streaming</h4>
+                                <p class="text-gray-400 text-sm">Crystal clear video and audio connecting you to elite educators globally without lag.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4 items-start">
+                            <div class="w-10 h-10 rounded-lg bg-gold-500/10 flex items-center justify-center flex-shrink-0 mt-1 border border-gold-500/20">
+                                <i class="ph-bold ph-users-three text-gold-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">Small Batches</h4>
+                                <p class="text-gray-400 text-sm">Limited students per batch ensuring personalized attention and interactive Q&A sessions.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4 items-start">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center flex-shrink-0 mt-1 border border-emerald-500/20">
+                                <i class="ph-bold ph-book-bookmark text-emerald-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">Digital Resources</h4>
+                                <p class="text-gray-400 text-sm">Instant access to recorded lectures, PDF notes, and interactive quizzes after every class.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Courses -->
+    <section id="courses" class="py-20 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal-up">
+                <h2 class="text-4xl font-bold mb-4">Featured <span class="text-gold-400">Programs</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Join our most popular, transformative courses guided by renowned scholars.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Course 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden border border-white/10 hover:border-emerald-500/50 transition-all duration-300 group reveal-up">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-emerald-500/20 z-10 group-hover:opacity-0 transition-opacity duration-300"></div>
+                        <img src="https://images.unsplash.com/photo-1609599006353-e629aaab21ce?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Quran">
+                        <div class="absolute top-4 right-4 z-20 bg-dark-900/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 text-xs font-bold text-gold-400">Bestseller</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs text-emerald-400 mb-2 font-medium">Tajweed & Hifz</div>
+                        <h3 class="text-xl font-bold mb-2">Mastering Quranic Recitation</h3>
+                        <p class="text-sm text-gray-400 mb-4 line-clamp-2">Learn the precise rules of Tajweed with personalized 1-on-1 sessions.</p>
+                        <div class="flex items-center justify-between mt-6 pt-4 border-t border-white/10">
+                            <div class="flex items-center gap-2 text-sm text-gray-300">
+                                <i class="ph-bold ph-clock"></i> 6 Months
+                            </div>
+                            <a href="#" class="text-emerald-400 text-sm font-bold hover:text-emerald-300 flex items-center gap-1">Details <i class="ph-bold ph-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden border border-white/10 hover:border-emerald-500/50 transition-all duration-300 group reveal-up" style="transition-delay: 100ms;">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-emerald-500/20 z-10 group-hover:opacity-0 transition-opacity duration-300"></div>
+                        <img src="https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Arabic">
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs text-emerald-400 mb-2 font-medium">Language</div>
+                        <h3 class="text-xl font-bold mb-2">Classical Arabic for Beginners</h3>
+                        <p class="text-sm text-gray-400 mb-4 line-clamp-2">Understand the language of the Quran from scratch to advanced grammar.</p>
+                        <div class="flex items-center justify-between mt-6 pt-4 border-t border-white/10">
+                            <div class="flex items-center gap-2 text-sm text-gray-300">
+                                <i class="ph-bold ph-clock"></i> 1 Year
+                            </div>
+                            <a href="#" class="text-emerald-400 text-sm font-bold hover:text-emerald-300 flex items-center gap-1">Details <i class="ph-bold ph-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden border border-white/10 hover:border-emerald-500/50 transition-all duration-300 group reveal-up" style="transition-delay: 200ms;">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-emerald-500/20 z-10 group-hover:opacity-0 transition-opacity duration-300"></div>
+                        <img src="https://images.unsplash.com/photo-1519818177576-96b6131f6d35?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Islamic History">
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs text-emerald-400 mb-2 font-medium">Seerah</div>
+                        <h3 class="text-xl font-bold mb-2">Life of Prophet Muhammad (ﷺ)</h3>
+                        <p class="text-sm text-gray-400 mb-4 line-clamp-2">An immersive journey through the Makkan and Madinan eras.</p>
+                        <div class="flex items-center justify-between mt-6 pt-4 border-t border-white/10">
+                            <div class="flex items-center gap-2 text-sm text-gray-300">
+                                <i class="ph-bold ph-clock"></i> 3 Months
+                            </div>
+                            <a href="#" class="text-emerald-400 text-sm font-bold hover:text-emerald-300 flex items-center gap-1">Details <i class="ph-bold ph-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12 reveal-up">
+                <a href="#" class="btn-secondary">View All Courses</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us / Dashboard Preview -->
+    <section id="why-us" class="py-20 px-6 relative">
+        <div class="max-w-7xl mx-auto glass-card border border-emerald-500/20 rounded-3xl p-8 md:p-16 text-center relative overflow-hidden reveal-up">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-full bg-emerald-500/10 blur-[100px] z-[-1]"></div>
+            
+            <h2 class="text-3xl md:text-5xl font-bold mb-6">Designed for the Modern <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-emerald-400">Muslim Family</span></h2>
+            <p class="text-gray-300 mb-10 max-w-2xl mx-auto">Track progress, review recordings, and communicate with teachers through our futuristic AI-powered parent dashboard.</p>
+            
+            <div class="relative max-w-4xl mx-auto rounded-xl border border-white/20 overflow-hidden shadow-[0_0_50px_rgba(16,185,129,0.2)]">
+                <div class="bg-dark-800 border-b border-white/10 px-4 py-3 flex items-center gap-2">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    <div class="text-xs text-gray-500 ml-4 font-mono">dashboard.aleef.edu</div>
+                </div>
+                <div class="bg-dark-900/80 backdrop-blur aspect-video relative flex items-center justify-center p-8">
+                    <!-- Dashboard Mock Layout -->
+                    <div class="w-full h-full grid grid-cols-4 gap-4">
+                        <div class="col-span-1 bg-dark-800/50 rounded-lg border border-white/5 p-4 flex flex-col gap-4">
+                            <div class="w-12 h-12 rounded-full bg-emerald-500/20 mx-auto mb-2"></div>
+                            <div class="h-2 bg-white/10 rounded w-full"></div>
+                            <div class="h-2 bg-white/10 rounded w-3/4 mx-auto"></div>
+                            <div class="mt-auto space-y-2">
+                                <div class="h-8 bg-white/5 rounded w-full"></div>
+                                <div class="h-8 bg-white/5 rounded w-full"></div>
+                            </div>
+                        </div>
+                        <div class="col-span-3 grid grid-rows-3 gap-4">
+                            <div class="row-span-1 grid grid-cols-3 gap-4">
+                                <div class="bg-emerald-500/10 border border-emerald-500/20 rounded-lg p-4"></div>
+                                <div class="bg-gold-500/10 border border-gold-500/20 rounded-lg p-4"></div>
+                                <div class="bg-dark-800/50 border border-white/5 rounded-lg p-4"></div>
+                            </div>
+                            <div class="row-span-2 bg-dark-800/50 border border-white/5 rounded-lg p-4 flex items-end">
+                                <!-- Chart mockup -->
+                                <div class="w-full h-1/2 border-l border-b border-white/10 flex items-end justify-between px-4 pb-0">
+                                    <div class="w-4 bg-emerald-400 rounded-t h-[30%]"></div>
+                                    <div class="w-4 bg-emerald-400 rounded-t h-[50%]"></div>
+                                    <div class="w-4 bg-emerald-400 rounded-t h-[40%]"></div>
+                                    <div class="w-4 bg-emerald-400 rounded-t h-[70%]"></div>
+                                    <div class="w-4 bg-emerald-400 rounded-t h-[60%]"></div>
+                                    <div class="w-4 bg-emerald-400 rounded-t h-[90%]"></div>
+                                    <div class="w-4 bg-emerald-400 rounded-t h-[100%] drop-shadow-[0_0_10px_rgba(52,211,153,0.8)]"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal-up">
+                <h2 class="text-4xl font-bold mb-4">What Parents <span class="text-emerald-400">Say</span></h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-2xl border border-white/10 reveal-up">
+                    <div class="flex text-gold-400 mb-4"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                    <p class="text-gray-300 text-sm mb-6">"ALEEF transformed how my children view Islamic studies. The interactive classes and modern dashboard make learning engaging and fun for them."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-emerald-600 flex items-center justify-center font-bold">SA</div>
+                        <div>
+                            <div class="text-sm font-bold">Sarah A.</div>
+                            <div class="text-xs text-gray-400">Parent of 2, UK</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl border border-emerald-500/30 reveal-up" style="transition-delay: 100ms;">
+                    <div class="flex text-gold-400 mb-4"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                    <p class="text-gray-300 text-sm mb-6">"The Tajweed teachers are phenomenal. The 1-on-1 attention is exactly what my son needed. The platform's tech is incredibly smooth."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gold-600 flex items-center justify-center font-bold">MH</div>
+                        <div>
+                            <div class="text-sm font-bold">Muhammad H.</div>
+                            <div class="text-xs text-gray-400">Parent, USA</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl border border-white/10 reveal-up" style="transition-delay: 200ms;">
+                    <div class="flex text-gold-400 mb-4"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                    <p class="text-gray-300 text-sm mb-6">"Finally, an Islamic EdTech platform that competes with mainstream apps in design and functionality. Outstanding curriculum."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center font-bold">FZ</div>
+                        <div>
+                            <div class="text-sm font-bold">Fatima Z.</div>
+                            <div class="text-xs text-gray-400">Student, Canada</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teacher Profiles -->
+    <section class="py-20 px-6 relative bg-dark-800/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal-up">
+                <h2 class="text-4xl font-bold mb-4">Learn from the <span class="text-gold-400">Best</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Our instructors are globally recognized scholars with Ijazah and decades of teaching experience.</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-6">
+                <!-- Teacher 1 -->
+                <div class="glass-card rounded-2xl p-6 border border-white/10 text-center hover:border-emerald-500/50 transition-all group reveal-up">
+                    <div class="relative w-24 h-24 mx-auto mb-4">
+                        <div class="absolute inset-0 bg-emerald-500 rounded-full blur-[20px] opacity-20 group-hover:opacity-50 transition-opacity"></div>
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover rounded-full border-2 border-emerald-500/50 relative z-10" alt="Teacher">
+                    </div>
+                    <h4 class="font-bold text-lg">Sh. Abdullah</h4>
+                    <p class="text-xs text-emerald-400 mb-3">Head of Tajweed</p>
+                    <p class="text-sm text-gray-400 mb-4 line-clamp-2">Holds 10 Qira'at Ijazah from Al-Azhar University.</p>
+                </div>
+                <!-- Teacher 2 -->
+                <div class="glass-card rounded-2xl p-6 border border-white/10 text-center hover:border-emerald-500/50 transition-all group reveal-up" style="transition-delay: 100ms;">
+                    <div class="relative w-24 h-24 mx-auto mb-4">
+                        <div class="absolute inset-0 bg-gold-500 rounded-full blur-[20px] opacity-20 group-hover:opacity-50 transition-opacity"></div>
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover rounded-full border-2 border-gold-500/50 relative z-10" alt="Teacher">
+                    </div>
+                    <h4 class="font-bold text-lg">Dr. Tariq</h4>
+                    <p class="text-xs text-gold-400 mb-3">Seerah Expert</p>
+                    <p class="text-sm text-gray-400 mb-4 line-clamp-2">Ph.D. in Islamic History from Madinah University.</p>
+                </div>
+                <!-- Teacher 3 -->
+                <div class="glass-card rounded-2xl p-6 border border-white/10 text-center hover:border-emerald-500/50 transition-all group reveal-up" style="transition-delay: 200ms;">
+                    <div class="relative w-24 h-24 mx-auto mb-4">
+                        <div class="absolute inset-0 bg-emerald-500 rounded-full blur-[20px] opacity-20 group-hover:opacity-50 transition-opacity"></div>
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover rounded-full border-2 border-emerald-500/50 relative z-10" alt="Teacher">
+                    </div>
+                    <h4 class="font-bold text-lg">Ust. Omar</h4>
+                    <p class="text-xs text-emerald-400 mb-3">Arabic Instructor</p>
+                    <p class="text-sm text-gray-400 mb-4 line-clamp-2">Native speaker specialized in teaching non-Arabs.</p>
+                </div>
+                <!-- Teacher 4 -->
+                <div class="glass-card rounded-2xl p-6 border border-white/10 text-center hover:border-emerald-500/50 transition-all group reveal-up" style="transition-delay: 300ms;">
+                    <div class="relative w-24 h-24 mx-auto mb-4">
+                        <div class="absolute inset-0 bg-gold-500 rounded-full blur-[20px] opacity-20 group-hover:opacity-50 transition-opacity"></div>
+                        <img src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover rounded-full border-2 border-gold-500/50 relative z-10" alt="Teacher">
+                    </div>
+                    <h4 class="font-bold text-lg">Sh. Yusuf</h4>
+                    <p class="text-xs text-gold-400 mb-3">Fiqh Scholar</p>
+                    <p class="text-sm text-gray-400 mb-4 line-clamp-2">Author of several modern Islamic Fiqh books.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-20 px-6 relative">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16 reveal-up">
+                <h2 class="text-4xl font-bold mb-4">Frequently Asked <span class="text-emerald-400">Questions</span></h2>
+            </div>
+            <div class="space-y-4 reveal-up">
+                <div class="glass-card rounded-xl border border-white/10 p-6">
+                    <h4 class="text-lg font-bold mb-2 flex items-center justify-between">Are the classes pre-recorded or live? <i class="ph-bold ph-caret-down text-emerald-400"></i></h4>
+                    <p class="text-gray-400 text-sm">All our primary courses are 100% live and interactive to ensure the highest quality of education. However, recordings are provided immediately after the class for review.</p>
+                </div>
+                <div class="glass-card rounded-xl border border-white/10 p-6">
+                    <h4 class="text-lg font-bold mb-2 flex items-center justify-between">What is the student to teacher ratio? <i class="ph-bold ph-caret-down text-emerald-400"></i></h4>
+                    <p class="text-gray-400 text-sm">For Hifz and Tajweed, we maintain a 1-on-1 or maximum 1:3 ratio. For general Islamic studies, the batch size is limited to 15 students.</p>
+                </div>
+                <div class="glass-card rounded-xl border border-white/10 p-6">
+                    <h4 class="text-lg font-bold mb-2 flex items-center justify-between">Do you provide certificates? <i class="ph-bold ph-caret-down text-emerald-400"></i></h4>
+                    <p class="text-gray-400 text-sm">Yes, upon successful completion and assessment, students receive certified digital certificates signed by our lead instructors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-24 px-6 relative border-y border-white/10">
+        <div class="absolute inset-0 bg-gradient-to-b from-dark-900 via-emerald-900/20 to-dark-900 z-[-1]"></div>
+        <div class="max-w-4xl mx-auto text-center reveal-up">
+            <h2 class="text-5xl md:text-6xl font-bold mb-6 glow-text">Ready to Begin the Journey?</h2>
+            <p class="text-xl text-gray-300 mb-10">Join thousands of students globally. Secure your spot in the next upcoming batch.</p>
+            <a href="#" class="btn-primary text-lg px-8 py-4 animate-pulse hover:animate-none">
+                Enroll Now <i class="ph-bold ph-rocket-launch"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-20 pb-10 px-6 relative overflow-hidden bg-dark-900 border-t border-emerald-500/20">
+        <!-- Islamic Geometric BG -->
+        <div class="absolute inset-0 opacity-[0.03] z-0" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M54.627 0l.83.83-1.66 1.66L52.137 0h2.49zM55.457 5.81l1.66-1.66.83.83-2.49 2.49-2.49-2.49.83-.83 1.66 1.66zM50.477 0h2.49l-1.245 1.245L50.477 0zM48.817 1.66l1.66-1.66h1.66l-2.49 2.49-2.49-2.49h1.66l1.66 1.66zM46.327 0h2.49l-1.245 1.245L46.327 0z\' fill=\'%2310b981\' fill-opacity=\'1\' fill-rule=\'evenodd\'/%3E%3C/svg%3E');"></div>
+        
+        <div class="max-w-7xl mx-auto relative z-10 grid md:grid-cols-4 gap-12 mb-16">
+            <div class="md:col-span-1">
+                <div class="flex items-center gap-2 mb-6">
+                    <i class="ph-fill ph-mosque text-3xl text-emerald-400"></i>
+                    <span class="text-2xl font-bold tracking-wider text-white">ALEEF</span>
+                </div>
+                <p class="text-gray-400 text-sm mb-6">The Future of Islamic Learning. Modern, accessible, and deeply rooted in tradition.</p>
+                <div class="flex gap-4">
+                    <a href="https://facebook.com/aleefmesco?utm_source=chatgpt.com" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-emerald-500/20 hover:text-emerald-400 transition-colors"><i class="ph-fill ph-facebook-logo"></i></a>
+                    <a href="https://instagram.com/aleefmesco?utm_source=chatgpt.com" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-emerald-500/20 hover:text-emerald-400 transition-colors"><i class="ph-fill ph-instagram-logo"></i></a>
+                    <a href="https://x.com/aleefmesco?utm_source=chatgpt.com" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-emerald-500/20 hover:text-emerald-400 transition-colors"><i class="ph-fill ph-x-logo"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-bold mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-emerald-400 transition-colors">Home</a></li>
+                    <li><a href="#syllabus" class="hover:text-emerald-400 transition-colors">Syllabus</a></li>
+                    <li><a href="#classes" class="hover:text-emerald-400 transition-colors">Live Classes</a></li>
+                    <li><a href="#courses" class="hover:text-emerald-400 transition-colors">All Courses</a></li>
+                    <li><a href="#" class="hover:text-emerald-400 transition-colors">Teacher Profiles</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-bold mb-6">Support</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-emerald-400 transition-colors">FAQ</a></li>
+                    <li><a href="#" class="hover:text-emerald-400 transition-colors">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-emerald-400 transition-colors">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-emerald-400 transition-colors">Terms of Service</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-bold mb-6">Newsletter</h4>
+                <p class="text-gray-400 text-sm mb-4">Subscribe to get updates on new courses and features.</p>
+                <form class="flex gap-2">
+                    <input type="email" placeholder="Email address" class="bg-dark-800 border border-white/10 rounded-lg px-4 py-2 text-sm w-full focus:outline-none focus:border-emerald-500">
+                    <button type="submit" class="bg-emerald-500 text-white rounded-lg px-4 hover:bg-emerald-400 transition-colors"><i class="ph-bold ph-paper-plane-right"></i></button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto border-t border-white/10 pt-8 text-center text-sm text-gray-500 relative z-10">
+            &copy; 2026 ALEEF Islamic Education. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
